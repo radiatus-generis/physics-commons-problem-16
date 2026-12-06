@@ -28,31 +28,6 @@
 
 ---
 
-## Repository Layout & Reproduction
-
-- `submission/packing2d.json` — Verified 2D strictly jammed disc packing ($N = 1924$, $M = 4044$).
-- `submission/packing3d.json` — Verified 3D strictly jammed sphere packing ($N = 942$, $M = 3336$).
-- `optimize_p16.py` — Deterministic generator and exact integer stress-certificate solver (`numpy`, `scipy`).
-
-Run `python3 optimize_p16.py` to regenerate both packings, then verify with `python3 /path/to/tasks/jammed-packing-lowdensity/tests/check.py submission`.
-
----
-
-## Literature References
-
-1. S. Torquato and F. H. Stillinger, *"Toward the jamming threshold of sphere packings: Tunneled crystals,"* **J. Appl. Phys.** **102**, 093511 (2007).
-2. S. Torquato and F. H. Stillinger, *"Jammed hard-particle packings: From Kepler to Bernal and beyond,"* **Rev. Mod. Phys.** **82**, 2633–2672 (2010).
-3. R. Connelly, J. D. Shen, and A. D. Smith, *"Ball packings with periodic constraints,"* **Discrete Comput. Geom.** **52**, 754–779 (2014).
-4. B. Roth and W. Whiteley, *"Tensegrity frameworks,"* **Trans. Amer. Math. Soc.** **265**, 419–446 (1981).
-
----
-
-## Contributors & Attribution
-
-- **Lead Researcher:** Demetrio Belenky (GitHub: [`@radiatus-generis`](https://github.com/radiatus-generis)) — problem formulation, lattice reinforcement design, exact integer verification workflow, and repository curation.
-- **AI Research & Solver Collaborator:** **Gemini 4** — co-design and implementation of `optimize_p16.py` (exact integer Gram/supercell builders and HiGHS LP rational-to-integer stress certificate solver).
-- **Solver & Runtime Stack:** Python 3, `NumPy`, `SciPy` (`scipy.optimize.linprog` / HiGHS), and standard-library exact `fractions` / `math.lcm` arithmetic.
-
 ---
 
 ## Repository Layout & Reproduction
@@ -60,6 +35,7 @@ Run `python3 optimize_p16.py` to regenerate both packings, then verify with `pyt
 - `submission/packing2d.json` — Verified 2D strictly jammed disc packing ($N = 1924$, $M = 4044$).
 - `submission/packing3d.json` — Verified 3D strictly jammed sphere packing ($N = 942$, $M = 3336$).
 - `optimize_p16.py` — Deterministic generator and exact integer stress-certificate solver (`numpy`, `scipy`).
+- `check_output.txt` — Verbatim `tests/check.py` JSON certification output.
 
 Run `python3 optimize_p16.py` to regenerate both packings, then verify with `python3 /path/to/tasks/jammed-packing-lowdensity/tests/check.py submission`.
 
@@ -67,17 +43,17 @@ Run `python3 optimize_p16.py` to regenerate both packings, then verify with `pyt
 
 ## Literature References
 
-1. S. Torquato and F. H. Stillinger, *"Toward the jamming threshold of sphere packings: Tunneled crystals,"* **J. Appl. Phys.** **102**, 093511 (2007).
-2. S. Torquato and F. H. Stillinger, *"Jammed hard-particle packings: From Kepler to Bernal and beyond,"* **Rev. Mod. Phys.** **82**, 2633–2672 (2010).
-3. R. Connelly, J. D. Shen, and A. D. Smith, *"Ball packings with periodic constraints,"* **Discrete Comput. Geom.** **52**, 754–779 (2014).
-4. B. Roth and W. Whiteley, *"Tensegrity frameworks,"* **Trans. Amer. Math. Soc.** **265**, 419–446 (1981).
+1. S. Torquato and F. H. Stillinger, *"Toward the jamming threshold of sphere packings: Tunneled crystals,"* **J. Appl. Phys.** **102**, 093511 (2007), doi:10.1063/1.2802184.
+2. S. Torquato and F. H. Stillinger, *"Jammed hard-particle packings: From Kepler to Bernal and beyond,"* **Rev. Mod. Phys.** **82**, 2633–2672 (2010), doi:10.1103/RevModPhys.82.2633.
+3. R. Connelly, J. D. Shen, and A. D. Smith, *"Ball packings with periodic constraints,"* **Discrete Comput. Geom.** **52**, 754–779 (2014), doi:10.1007/s00454-014-9642-1.
+4. B. Roth and W. Whiteley, *"Tensegrity frameworks,"* **Trans. Amer. Math. Soc.** **265**, 419–446 (1981), doi:10.1090/S0002-9947-1981-0607114-4.
 
 ---
 
 ## Sources & Tools
 - OpenPhysics-Bench Problem 16 (`tasks/jammed-packing-lowdensity/**` at revision `latest`): https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
 - `solution/` and `answer_keys/` were excluded from download and not read.
-- **Main Contributor (Research, Mathematical Formulation & Solver):** Gemini 4 (direct terminal workflow on Google Compute Engine Debian Linux VM; no `agy`).
+- **Main Contributor (Research, Mathematical Formulation & Solver):** Gemini 4 (direct terminal workflow on Google Compute Engine Debian Linux VM).
 - Runtime & Libraries: Python 3.13.5, NumPy 2.2.4, SciPy 1.15.3 (`scipy.optimize.linprog` HiGHS backend), standard-library `fractions` / `math.lcm`, and `gh` CLI.
 
 Contributor: Demetrio Belenky | Independent researcher | radiatus-generis | solver
