@@ -52,3 +52,29 @@ Run `python3 optimize_p16.py` to regenerate both packings, then verify with `pyt
 - **Lead Researcher:** Demetrio Belenky (GitHub: [`@radiatus-generis`](https://github.com/radiatus-generis)) — problem formulation, lattice reinforcement design, exact integer verification workflow, and repository curation.
 - **AI Research & Solver Collaborator:** **Gemini 4** — co-design and implementation of `optimize_p16.py` (exact integer Gram/supercell builders and HiGHS LP rational-to-integer stress certificate solver).
 - **Solver & Runtime Stack:** Python 3, `NumPy`, `SciPy` (`scipy.optimize.linprog` / HiGHS), and standard-library exact `fractions` / `math.lcm` arithmetic.
+
+---
+
+## Repository Layout & Reproduction
+
+- `submission/packing2d.json` — Verified 2D strictly jammed disc packing ($N = 1924$, $M = 4044$).
+- `submission/packing3d.json` — Verified 3D strictly jammed sphere packing ($N = 942$, $M = 3336$).
+- `optimize_p16.py` — Deterministic generator and exact integer stress-certificate solver (`numpy`, `scipy`).
+
+Run `python3 optimize_p16.py` to regenerate both packings, then verify with `python3 /path/to/tasks/jammed-packing-lowdensity/tests/check.py submission`.
+
+---
+
+## Literature References
+
+1. S. Torquato and F. H. Stillinger, *"Toward the jamming threshold of sphere packings: Tunneled crystals,"* **J. Appl. Phys.** **102**, 093511 (2007).
+2. S. Torquato and F. H. Stillinger, *"Jammed hard-particle packings: From Kepler to Bernal and beyond,"* **Rev. Mod. Phys.** **82**, 2633–2672 (2010).
+3. R. Connelly, J. D. Shen, and A. D. Smith, *"Ball packings with periodic constraints,"* **Discrete Comput. Geom.** **52**, 754–779 (2014).
+4. B. Roth and W. Whiteley, *"Tensegrity frameworks,"* **Trans. Amer. Math. Soc.** **265**, 419–446 (1981).
+
+---
+
+## Attribution
+
+- **Contributor:** Demetrio Belenky | Independent researcher | `radiatus-generis` | `optimize_p16.py` (Exact integer lattice subpacking + HiGHS LP stress certificate solver)
+- **AI Collaborator:** Gemini 4
