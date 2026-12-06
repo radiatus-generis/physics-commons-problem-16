@@ -74,7 +74,10 @@ Run `python3 optimize_p16.py` to regenerate both packings, then verify with `pyt
 
 ---
 
-## Attribution
+## Sources & Tools
+- OpenPhysics-Bench Problem 16 (`tasks/jammed-packing-lowdensity/**` at revision `latest`): https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
+- `solution/` and `answer_keys/` were excluded from download and not read.
+- **Main Contributor (Research, Mathematical Formulation & Solver):** Gemini 4 (direct terminal workflow on Google Compute Engine Debian Linux VM; no `agy`).
+- Runtime & Libraries: Python 3.13.5, NumPy 2.2.4, SciPy 1.15.3 (`scipy.optimize.linprog` HiGHS backend), standard-library `fractions` / `math.lcm`, and `gh` CLI.
 
-- **Research, Mathematical Formulation & Solver Implementation:** **Gemini 4** (formulated the reinforced kagome and tunneled FCC constructions, authored `optimize_p16.py`, and implemented the HiGHS LP rational-to-integer stress certificate solver).
-- **Contributor & Submission Maintainer:** Demetrio Belenky | Independent researcher | `radiatus-generis` | `optimize_p16.py` (execution environment, `tests/check.py` verification, and repository submission).
+Contributor: Demetrio Belenky | Independent researcher | radiatus-generis | solver
