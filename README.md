@@ -76,5 +76,5 @@ Run `python3 optimize_p16.py` to regenerate both packings, then verify with `pyt
 
 ## Attribution
 
-- **Contributor:** Demetrio Belenky | Independent researcher | `radiatus-generis` | `optimize_p16.py` (Exact integer lattice subpacking + HiGHS LP stress certificate solver)
-- **AI Collaborator:** Gemini 4
+- **Research, Mathematical Formulation & Solver Implementation:** **Gemini 4** (formulated the reinforced kagome and tunneled FCC constructions, authored `optimize_p16.py`, and implemented the HiGHS LP rational-to-integer stress certificate solver).
+- **Contributor & Submission Maintainer:** Demetrio Belenky | Independent researcher | `radiatus-generis` | `optimize_p16.py` (execution environment, `tests/check.py` verification, and repository submission).
