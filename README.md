@@ -2,7 +2,7 @@
 
 **Repository:** `radiatus-generis/physics-commons-problem-16`  
 **Task:** `jammed-packing-lowdensity` (Strictly Jammed Low-Density Periodic Sphere & Disc Packings)  
-**Verified Status (`tests/check.py`):** `valid: true` | `level: A` | `milestone: L2` | **`score: 22.9424`**
+**Verified Status (`tests/check.py`):** `valid: true` | `level: A` | `milestone: L2` | **`score: 25.5510`**
 
 ---
 
@@ -11,8 +11,8 @@
 | Track | File | Particles ($N$) | Contacts ($M$) | Exact $(\phi/\pi)^2$ | Density $\phi$ | Track Score | Milestone | Supercell Rigidity |
 |---|---|---|---|---|---|---|---|---|
 | **Track B (2D)** | `submission/packing2d.json` | $1924$ | $4044$ | $\dfrac{231361}{4687500}$ | $0.697949995$ | **`30.0000`** *(weighted `9.0000`)* | **`L2`** *(Record Match)* | Strictly jammed on all tested supercells ($2\times, 3\times, 4\times$) |
-| **Track A (3D)** | `submission/packing3d.json` | $942$ | $3336$ | $\dfrac{24649}{985608}$ | $0.496818106$ | **`19.9178`** *(weighted `13.9425`)* | `L0` | Strictly jammed on all tested supercells ($2\times, 3\times, 4\times$) |
-| **Combined** | — | — | — | — | — | **`22.9424`** | **`L2`** | Exact integer arithmetic certified |
+| **Track A (3D)** | `submission/packing3d.json` | $156$ | $572$ | $\dfrac{169}{8192}$ | $0.451230298$ | **`23.6443`** *(weighted `16.5510`)* | **`L1`** | Strictly jammed on all tested supercells ($2\times, 3\times, 4\times$) |
+| **Combined** | — | — | — | — | — | **`25.5510`** | **`L2`** | Exact integer arithmetic certified |
 
 ---
 
@@ -33,7 +33,7 @@
 ## Repository Layout & Reproduction
 
 - `submission/packing2d.json` — Verified 2D strictly jammed disc packing ($N = 1924$, $M = 4044$).
-- `submission/packing3d.json` — Verified 3D strictly jammed sphere packing ($N = 942$, $M = 3336$).
+- `submission/packing3d.json` — Verified 3D strictly jammed sphere packing ($N = 156$, $M = 572$).
 - `optimize_p16.py` — Deterministic generator and exact integer stress-certificate solver (`numpy`, `scipy`).
 - `check_output.txt` — Verbatim `tests/check.py` JSON certification output.
 
