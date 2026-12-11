@@ -31,7 +31,13 @@ Verified with `python3 check.py submission` (Level A, Milestone **L2**, total sc
 - `cert_builder.py`: Exact pair enumeration (`enumerate_contacts`), C-accelerated rigidity pre-screening (`check_rigidity_fast`), and exact integer equilibrium stress certificate synthesis (`solve_stress_certificate`) using `scipy.optimize.linprog` (HiGHS) followed by multi-prime CRT and Wang rational reconstruction.
 - `gen_track_a.py`, `gen_track_b.py`: Standalone, deterministic generators for `submission/packing3d.json` and `submission/packing2d.json`.
 
-All solver and certificate code was written from scratch for this problem.
+## Provenance & Timeline
+
+- All solver and certificate code (`fast_rigidity.c`, `cert_builder.py`), the construction logic, and the final packings (`submission/packing3d.json`, `submission/packing2d.json`) were developed and verified from scratch during the 2026-12-11 run (`01:28:45Z`–`03:31:25Z`, entries 0–425 of `trajectory/redacted_trajectory.jsonl`) using only `task.md` and `check.py`, with no access to Physics Commons issues, repositories, or pre-existing repository files.
+- **Timeline correction for `gen_track_a.py` and `gen_track_b.py`:** The standalone wrapper scripts `gen_track_a.py` and `gen_track_b.py` were first written during the post-solving packaging step at `03:34:46Z` and `03:34:52Z` (committed at `03:40:28Z` in `217fff0`), **after** the packaging step's Physics Commons lookup (`03:33:12Z`–`03:33:24Z`, entries 427–429, which returned only the one-line issue-list summary for our own earlier Problem 16 issue `#258` without opening any issue body; note `#241` is an unrelated Problem 25 issue) and **after** cloning our own prior repository `radiatus-generis/physics-commons-problem-16` (`03:34:20Z`, entry 442).
+- **Source-access & non-contribution:** While the `03:33:12Z` lookup and `03:34:20Z` clone occurred during packaging despite `task.md`'s run-wide no-Physics-Commons rule, neither `#258` nor any pre-existing repository files (`optimize_p16.py`, `check_output.txt`, `README.md`—never opened in the session log, with `optimize_p16.py` and `check_output.txt` deleted prior to writing the generators) contributed to `gen_track_a.py`, `gen_track_b.py`, or the submitted packings. Both generator scripts strictly restate the construction logic and parameters already finalized before `03:31:25Z`.
+
+**Contributor:** Demetrio Belenky | Independent researcher | | radiatus-generis | solver
 
 ## Reproduction
 
