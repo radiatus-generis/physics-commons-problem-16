@@ -11,6 +11,11 @@ Verified with `python3 check.py submission` (Level A, Milestone **L2**, total sc
 | **Track A (3D)** | `submission/packing3d.json` | 998 | 3011 | 2 | `[[2,1,1],[1,2,1],[1,1,2]]` | `[[2,2,0],[0,4,2],[4,0,246]]` | `249001/17713152` | `0.372479601` | 30.0 (L2) |
 | **Track B (2D)** | `submission/packing2d.json` | 1900 | 3900 | 2 | `[[2,1],[1,2]]` | `[[50,0],[2,50]]` | `361/7500` | `0.689243758` | 30.0 (L2) |
 
+### Benchmark Standing
+
+- **Track A (3D, `phi = 0.372480`, `N = 998`):** Remains below the historical tunneled-crystal density (`~0.49365`) and ties the L2 benchmark tier.
+- **Track B (2D, `phi = 0.689244`, `N = 1900`):** Improves upon the row-plus-column packing at the same unit cell area and reaches the L2 match band with a density above the published kagome limit (`pi*sqrt(3)/8 ≈ 0.680175`).
+
 ### Construction Overview
 
 - **Track A (3D, $N = 998$, $\phi = 0.372479601$)**:
