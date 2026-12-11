@@ -1,59 +1,49 @@
-# OpenRSI Physics Commons — Problem 16 (`jammed-packing-lowdensity`)
+# Physics Commons Problem 16: Lowest-Density Strictly Jammed Periodic Packings
 
-**Repository:** `radiatus-generis/physics-commons-problem-16`  
-**Task:** `jammed-packing-lowdensity` (Strictly Jammed Low-Density Periodic Sphere & Disc Packings)  
-**Verified Status (`tests/check.py`):** `valid: true` | `level: A` | `milestone: L2` | **`score: 25.5510`**
+Exact-integer periodic packings of equal spheres (3D, Track A) and equal disks (2D, Track B) certified to be strictly jammed with respect to their period lattices and all tested Bloch supercells (`k_m` denominators dividing 2, 3, 4).
 
----
+## Summary of Results
 
-## Verified Scorecard (`tests/check.py`)
+Verified with `python3 check.py submission` (Level A, Milestone **L2**, total score **30.0**):
 
-| Track | File | Particles ($N$) | Contacts ($M$) | Exact $(\phi/\pi)^2$ | Density $\phi$ | Track Score | Milestone | Supercell Rigidity |
-|---|---|---|---|---|---|---|---|---|
-| **Track B (2D)** | `submission/packing2d.json` | $1924$ | $4044$ | $\dfrac{231361}{4687500}$ | $0.697949995$ | **`30.0000`** *(weighted `9.0000`)* | **`L2`** *(Record Match)* | Strictly jammed on all tested supercells ($2\times, 3\times, 4\times$) |
-| **Track A (3D)** | `submission/packing3d.json` | $156$ | $572$ | $\dfrac{169}{8192}$ | $0.451230298$ | **`23.6443`** *(weighted `16.5510`)* | **`L1`** | Strictly jammed on all tested supercells ($2\times, 3\times, 4\times$) |
-| **Combined** | — | — | — | — | — | **`25.5510`** | **`L2`** | Exact integer arithmetic certified |
+| Track | Packing | $N$ | Contacts ($M$) | $D$ | Gram $G$ | Lattice $L$ | $\phi^2/\pi^2$ | $\phi$ | Score |
+|---|---|---:|---:|---:|---|---|---|---:|---:|
+| **Track A (3D)** | `submission/packing3d.json` | 998 | 3011 | 2 | `[[2,1,1],[1,2,1],[1,1,2]]` | `[[2,2,0],[0,4,2],[4,0,246]]` | `249001/17713152` | `0.372479601` | 30.0 (L2) |
+| **Track B (2D)** | `submission/packing2d.json` | 1900 | 3900 | 2 | `[[2,1],[1,2]]` | `[[50,0],[2,50]]` | `361/7500` | `0.689243758` | 30.0 (L2) |
 
----
+### Construction Overview
 
-## Mathematical Construction & Solver Architecture
+- **Track A (3D, $N = 998$, $\phi = 0.372479601$)**:
+  - Built on an asymmetric sheared FCC supercell $L = 2 M_{\text{int}}$ with $M_{\text{int}} = [[1,1,0],[0,2,1],[2,0,123]]$ ($\det M_{\text{int}} = 248$, $V = 1984$ FCC sites, $N_{\text{pyro}} = 992$).
+  - Shearing couples the $\{111\}$ kagome-like planes of the pyrochlore sublattice, reducing the affine zero-mode deficiency so that two periodic wrapping zig-zag chains (`ch1` of length 4 along $L_0$ and `ch2` of length 6 along $L_1$, sharing `(1,1,1)`) plus pruning 3 redundant pyrochlore sites (`(1,4,2)`, `(2,5,2)`, `(2,2,1)`) yields a strictly jammed $N=998$, $M=3011$ packing with an exact positive integer equilibrium stress certificate ($S G = P I$, $P > 0$).
+- **Track B (2D, $N = 1900$, $\phi = 0.689243758$)**:
+  - Built on a sheared $50 \times 50$ triangular-lattice supercell $L = [[50,0],[2,50]]$ ($G = [[2,1],[1,2]]$, $D = 2$, $V = 2500$ sites).
+  - The $k=25$ kagome sublattice ($1875$ disks) is reinforced by a single odd-parity diagonal (`x == y`, $25$ disks) instead of a full row + column ($49$ disks), yielding $N = 1900$ disks and $M = 3900$ contacts with full affine + Bloch rigidity and exact positive integer equilibrium stress.
 
-1. **Exact Integer Lattice Representation (`D = 2`):**
-   - **Track B (2D Reinforced Kagome Subpacking):** Built on a $50 \times 50$ supercell of the triangular lattice using exact integer Gram matrix $G = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ (nearest-neighbor squared length $Q(u) = u^\top G u = 2$). Removing odd-odd sites $(2a+1, 2b+1)$ for $x \ge 2, y \ge 2$ yields a low-density kagome interior ($\phi_{\text{kagome}} = \frac{\sqrt{3}\pi}{8} \approx 0.680175$) reinforced by two intersecting two-row/two-column boundary bands ($x \in \{0,1\}$ and $y \in \{0,1\}$), eliminating all finite and Bloch supercell shear mechanisms while matching the 2D `L2` record threshold ($\phi_{\text{2D}} = 0.697950 \le 0.700175$).
-   - **Track A (3D Reinforced Tunneled FCC Crystal):** Built on a $3 \times 3 \times 26$ hexagonal/rhombohedral supercell of the face-centered cubic lattice ($x + y + z \equiv 0 \pmod 2$, $G = I_3$, $Q(u) = 2$). One-third of sites ($(x - y) \equiv 0 \pmod 3$) are excavated across 77 consecutive $(111)$ layers to form parallel honeycomb tunnels, stabilized against cooperative buckling by a single complete triangular reinforcing layer ($m = 0$).
+## Solver & Exact Certificate Pipeline
 
-2. **Exact Positive Equilibrium Stress Certificates (`optimize_p16.py`):**
-   - Formulates force balance $\sum_{c \ni i} w_c u_c = 0$ at every particle $i \in \{0, \dots, N-1\}$ coupled with isotropic macroscopic pressure $S G = P I_d$ ($S = \sum_c w_c u_c u_c^\top$, $P > 0$) as a linear feasibility problem solved via `scipy.optimize.linprog` (`highs` backend) bounded away from zero ($w_c \ge 1$).
-   - Rational solutions are converted via bounded continued-fraction approximation (`fractions.Fraction.limit_denominator`) and cleared by exact `math.lcm` / `math.gcd` to produce strictly positive integer stresses $w_c \in \mathbb{Z}_{>0}$ verified in exact integer arithmetic by `check.py`.
+- `fast_rigidity.c`: OpenMP-parallel sparse Gaussian elimination over $\mathrm{GF}(p)$ ($p < 2^{31}$, $p \equiv 1 \pmod{12}$) for batch affine and Bloch rigidity rank checks (`batch_rigidity_ranks`), pivot extraction (`find_pivots_mod_p`), and sparse modular linear solving (`sparse_solve_mod_p`).
+- `cert_builder.py`: Exact pair enumeration (`enumerate_contacts`), C-accelerated rigidity pre-screening (`check_rigidity_fast`), and exact integer equilibrium stress certificate synthesis (`solve_stress_certificate`) using `scipy.optimize.linprog` (HiGHS) followed by multi-prime CRT and Wang rational reconstruction.
+- `gen_track_a.py`, `gen_track_b.py`: Standalone, deterministic generators for `submission/packing3d.json` and `submission/packing2d.json`.
 
----
+All solver and certificate code was written from scratch for this problem.
 
----
+## Reproduction
 
-## Repository Layout & Reproduction
+```bash
+# 1. Compile the C rigidity & modular linear algebra library
+gcc -O3 -march=native -fopenmp -shared -fPIC fast_rigidity.c -o fast_rigidity.so
 
-- `submission/packing2d.json` — Verified 2D strictly jammed disc packing ($N = 1924$, $M = 4044$).
-- `submission/packing3d.json` — Verified 3D strictly jammed sphere packing ($N = 156$, $M = 572$).
-- `optimize_p16.py` — Deterministic generator and exact integer stress-certificate solver (`numpy`, `scipy`).
-- `check_output.txt` — Verbatim `tests/check.py` JSON certification output.
+# 2. (Optional) Regenerate exact packings and stress certificates
+python3 gen_track_a.py
+python3 gen_track_b.py
 
-Run `python3 optimize_p16.py` to regenerate both packings, then verify with `python3 /path/to/tasks/jammed-packing-lowdensity/tests/check.py submission`.
+# 3. Verify with the official checker (requires check.py from openrsi-physics)
+python3 check.py submission
+```
 
----
+### Verification Output
 
-## Literature References
-
-1. S. Torquato and F. H. Stillinger, *"Toward the jamming threshold of sphere packings: Tunneled crystals,"* **J. Appl. Phys.** **102**, 093511 (2007), doi:10.1063/1.2802184.
-2. S. Torquato and F. H. Stillinger, *"Jammed hard-particle packings: From Kepler to Bernal and beyond,"* **Rev. Mod. Phys.** **82**, 2633–2672 (2010), doi:10.1103/RevModPhys.82.2633.
-3. R. Connelly, J. D. Shen, and A. D. Smith, *"Ball packings with periodic constraints,"* **Discrete Comput. Geom.** **52**, 754–779 (2014), doi:10.1007/s00454-014-9642-1.
-4. B. Roth and W. Whiteley, *"Tensegrity frameworks,"* **Trans. Amer. Math. Soc.** **265**, 419–446 (1981), doi:10.1090/S0002-9947-1981-0607114-4.
-
----
-
-## Sources & Tools
-- OpenPhysics-Bench Problem 16 (`tasks/jammed-packing-lowdensity/**` at revision `latest`): https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
-- `solution/` and `answer_keys/` were excluded from download and not read.
-- **Main Contributor (Research, Mathematical Formulation & Solver):** Gemini 4 (direct terminal workflow on Google Compute Engine Debian Linux VM).
-- Runtime & Libraries: Python 3.13.5, NumPy 2.2.4, SciPy 1.15.3 (`scipy.optimize.linprog` HiGHS backend), standard-library `fractions` / `math.lcm`, and `gh` CLI.
-
-Contributor: Demetrio Belenky | Independent researcher | radiatus-generis | solver
+```json
+{"valid": true, "level": "A", "milestone": "L2", "score": 30.0, "density_3d": 0.3724796011661668, "density_2d": 0.6892437584090028, "records_version": "6f47c6e2b3cb", "message": "packing3d.json: strictly jammed (also on all supercells tested), N=998, 3011 contacts, D=2, density 0.372479601 (phi^2/pi^2 = 249001/17713152); checks 0s/3s/0s; packing2d.json: strictly jammed (also on all supercells tested), N=1900, 3900 contacts, D=2, density 0.689243758 (phi^2/pi^2 = 361/7500); checks 1s/4s/0s; track3d: score 30.0 (L2), weighted 21.0000; track2d: score 30.0 (L2), weighted 9.0000; using built-in records (records file not present); records version 6f47c6e2b3cb; total 8s"}
+```
